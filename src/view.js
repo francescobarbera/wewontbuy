@@ -373,6 +373,7 @@ export function createView(state, { storageUnavailable = false } = {}) {
 
       <footer class="site-footer">
         <p>${t("footer.credits")}</p>
+        <p><a href="/how-to-stop-impulse-shopping/">How to stop impulse shopping</a></p>
       </footer>
 
       ${cartDrawer()}

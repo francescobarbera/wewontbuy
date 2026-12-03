@@ -1086,6 +1086,8 @@ main {
 }
 
 .site-footer {
+  display: grid;
+  gap: 8px;
   padding: 18px clamp(18px, 5vw, 64px);
   border-top: 1px solid var(--line);
   background: var(--shade-3);
@@ -1094,6 +1096,10 @@ main {
 
   & p {
     margin: 0;
+  }
+
+  & a {
+    text-decoration-thickness: 1px;
   }
 }
 
