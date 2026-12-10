@@ -41,6 +41,10 @@ test.describe("without JavaScript", () => {
     expect(sitemap.ok()).toBe(true);
     expect(await sitemap.text()).toContain("<loc>https://wewontbuy.com/</loc>");
     expect(await sitemap.text()).toContain("<loc>https://wewontbuy.com/how-to-stop-impulse-shopping/</loc>");
+
+    await expect(
+      page.getByRole("contentinfo").getByRole("link", { name: "How to stop impulse shopping" }),
+    ).toHaveAttribute("href", "/how-to-stop-impulse-shopping/");
   });
 });
 
