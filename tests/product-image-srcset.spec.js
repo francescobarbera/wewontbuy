@@ -20,6 +20,16 @@ test.beforeEach(async ({ page }) => {
 async function expectLoadedRendition(image, width) {
   await image.scrollIntoViewIfNeeded();
   const chosen = await image.evaluate(async (img) => {
+    // decode() does not start a lazy load; wait until the browser has fetched
+    // the chosen candidate so a slow first paint cannot race the assertion.
+    if (!img.complete || !img.currentSrc) {
+      await new Promise((resolve, reject) => {
+        img.addEventListener("load", resolve, { once: true });
+        img.addEventListener("error", () => reject(new Error("product image failed to load")), {
+          once: true,
+        });
+      });
+    }
     await img.decode();
     return img.currentSrc;
   });

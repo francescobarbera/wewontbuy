@@ -42,7 +42,7 @@ def main():
     dtype = torch.float16 if use_cuda else torch.float32
 
     load_options = {
-        "torch_dtype": dtype,
+        "dtype": dtype,
         "use_safetensors": True,
     }
     if args.variant:
